@@ -167,9 +167,6 @@ export default function DetailModal({
                   <Layers className="h-3.5 w-3.5 text-[#0D0D0D]" />
                   {item.era}
                 </span>
-                <span className="inline-flex items-center gap-1.5 border-2 border-[#0D0D0D] bg-[#FAF9F6] px-2.5 py-1">
-                  TL #{item.chronologicalOrder}
-                </span>
                 {resolvedRuntime && (
                   <span className="inline-flex items-center gap-1.5 border-2 border-[#0D0D0D] bg-[#FAF9F6] px-2.5 py-1">
                     <Clock className="h-3.5 w-3.5 text-[#E23636]" />

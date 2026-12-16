@@ -8,9 +8,7 @@ export default function Header({
   queueCount,
   unlockedBadgesCount,
   totalBadgesCount,
-  sortMode,
   filtersOpen,
-  onToggleTimeline,
   onToggleFilters,
   onOpenPassport,
   onOpenQueue,
@@ -63,18 +61,6 @@ export default function Header({
 
           {/* Rectangular Brutalist Nav Buttons */}
           <nav className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={onToggleTimeline}
-              className={`border-2 border-[#0D0D0D] px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider transition ${
-                sortMode === 'chronological'
-                  ? 'bg-[#0D0D0D] text-white shadow-[3px_3px_0px_#E23636]'
-                  : 'bg-white text-[#0D0D0D] shadow-[3px_3px_0px_#0D0D0D] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_#0D0D0D]'
-              }`}
-            >
-              TIMELINE
-            </button>
-
             <button
               type="button"
               onClick={onToggleFilters}

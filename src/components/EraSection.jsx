@@ -7,7 +7,6 @@ export default function EraSection({
   items,
   statuses,
   queueSet,
-  sortMode,
   onStatusChange,
   onToggleQueue,
   onSelectTitle,
@@ -60,7 +59,6 @@ export default function EraSection({
               item={item}
               status={statuses[item.id] || 'unwatched'}
               inQueue={queueSet.has(item.id)}
-              sortMode={sortMode}
               onStatusChange={onStatusChange}
               onToggleQueue={onToggleQueue}
               onSelect={onSelectTitle}

@@ -8,7 +8,6 @@ export default function TitleCard({
   item,
   status,
   inQueue,
-  sortMode,
   onStatusChange,
   onToggleQueue,
   onSelect,
@@ -115,11 +114,6 @@ export default function TitleCard({
           <span className="border-2 border-[#0D0D0D] bg-[#0D0D0D] px-2 py-0.5 font-mono text-[11px] font-bold text-white">
             {formatIndexBadge(item.id)}
           </span>
-          {sortMode === 'chronological' && (
-            <span className="border-2 border-[#0D0D0D] bg-white px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#0D0D0D]">
-              TL#{item.chronologicalOrder}
-            </span>
-          )}
         </div>
 
         {/* Top-Right Square Watch-Status Button */}

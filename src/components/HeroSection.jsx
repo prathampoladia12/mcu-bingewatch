@@ -4,8 +4,6 @@ import { BarChart3, Dices } from 'lucide-react';
 export default function HeroSection({
   totalCount,
   watchedCount,
-  sortMode,
-  onToggleSortMode,
   onStartWatching,
   onSpinRandom,
   onToggleEraProgress,
@@ -26,8 +24,9 @@ export default function HeroSection({
           </h1>
 
           <p className="mt-4 font-mono text-sm leading-relaxed text-[#0D0D0D]/80 sm:text-base">
-            Complete chronological &amp; release archive: {totalCount} films, series, animations,
-            and specials. Tick what you&apos;ve seen—progress saves automatically on this device.
+            Complete Marvel release archive covering films, series, animations, and
+            specials—updated with every new release. Tick what you&apos;ve seen; progress saves
+            automatically on this device.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -42,14 +41,6 @@ export default function HeroSection({
             <span className="border-2 border-[#0D0D0D] bg-white px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-[#0D0D0D] shadow-[4px_4px_0px_#0D0D0D]">
               {totalCount} TITLES
             </span>
-
-            <button
-              type="button"
-              onClick={onToggleSortMode}
-              className="border-2 border-[#0D0D0D] bg-white px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-[#0D0D0D] shadow-[4px_4px_0px_#0D0D0D] transition hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#0D0D0D]"
-            >
-              {sortMode === 'release' ? 'RELEASE ORDER' : 'CHRONOLOGICAL'}
-            </button>
           </div>
         </div>
 

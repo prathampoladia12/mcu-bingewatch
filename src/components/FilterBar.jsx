@@ -13,8 +13,6 @@ export default function FilterBar({
   onContinuityChange,
   statusFilter,
   onStatusChange,
-  sortMode,
-  onSortModeChange,
   filteredCount,
   totalCount,
   onResetFilters,
@@ -49,31 +47,6 @@ export default function FilterBar({
                 RESET
               </button>
             )}
-
-            <div className="inline-flex border-2 border-[#0D0D0D] bg-[#FAF9F6] p-0.5">
-              <button
-                type="button"
-                onClick={() => onSortModeChange('release')}
-                className={`px-3 py-1 font-mono text-[11px] font-bold uppercase transition ${
-                  sortMode === 'release'
-                    ? 'bg-[#0D0D0D] text-white'
-                    : 'text-[#0D0D0D] hover:text-[#E23636]'
-                }`}
-              >
-                RELEASE ORDER
-              </button>
-              <button
-                type="button"
-                onClick={() => onSortModeChange('chronological')}
-                className={`px-3 py-1 font-mono text-[11px] font-bold uppercase transition ${
-                  sortMode === 'chronological'
-                    ? 'bg-[#E23636] text-white'
-                    : 'text-[#0D0D0D] hover:text-[#E23636]'
-                }`}
-              >
-                CHRONOLOGICAL
-              </button>
-            </div>
           </div>
         </div>
 

@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
-import { Sparkles } from 'lucide-react';
 import { BADGE_DEFINITIONS } from './data/badges';
 import { ERAS, MARVEL_CATALOG } from './data/marvelCatalog';
 import { fetchCatalogFromFirestore } from './services/catalogService';
@@ -58,7 +57,6 @@ function PublicArchive() {
   const [formatFilter, setFormatFilter] = useState('All');
   const [continuityFilter, setContinuityFilter] = useState('All');
   const [statusFilter, setStatusFilter] = useState('All');
-  const [sortMode, setSortMode] = useState('release'); // 'release' | 'chronological'
 
   const [filtersOpen, setFiltersOpen] = useState(true);
   const [progressExpanded, setProgressExpanded] = useState(false);
@@ -165,9 +163,6 @@ function PublicArchive() {
       return true;
     });
 
-    if (sortMode === 'chronological') {
-      return [...list].sort((a, b) => a.chronologicalOrder - b.chronologicalOrder);
-    }
     return [...list].sort((a, b) => a.id - b.id);
   }, [
     catalog,
@@ -177,7 +172,6 @@ function PublicArchive() {
     continuityFilter,
     statusFilter,
     statuses,
-    sortMode,
   ]);
 
   const queueSet = useMemo(() => new Set(queueIds), [queueIds]);
@@ -276,11 +270,7 @@ function PublicArchive() {
         queueCount={queueIds.length}
         unlockedBadgesCount={unlockedBadgesCount}
         totalBadgesCount={evaluatedBadges.length}
-        sortMode={sortMode}
         filtersOpen={filtersOpen}
-        onToggleTimeline={() =>
-          setSortMode((prev) => (prev === 'release' ? 'chronological' : 'release'))
-        }
         onToggleFilters={() => setFiltersOpen((prev) => !prev)}
         onOpenPassport={() => setPassportOpen(true)}
         onOpenQueue={() => setQueueOpen(true)}
@@ -291,10 +281,6 @@ function PublicArchive() {
       <HeroSection
         totalCount={catalog.length}
         watchedCount={watchedCount}
-        sortMode={sortMode}
-        onToggleSortMode={() =>
-          setSortMode((prev) => (prev === 'release' ? 'chronological' : 'release'))
-        }
         onStartWatching={handleStartWatching}
         onSpinRandom={handleRandomPick}
         onToggleEraProgress={handleToggleEraProgress}
@@ -322,8 +308,6 @@ function PublicArchive() {
             onContinuityChange={setContinuityFilter}
             statusFilter={statusFilter}
             onStatusChange={setStatusFilter}
-            sortMode={sortMode}
-            onSortModeChange={setSortMode}
             filteredCount={filteredItems.length}
             totalCount={catalog.length}
             onResetFilters={handleResetFilters}
@@ -348,41 +332,6 @@ function PublicArchive() {
                 RESET ALL FILTERS
               </button>
             </div>
-          ) : sortMode === 'chronological' ? (
-            <section className="mt-8">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-2 border-[#0D0D0D] bg-[#0D0D0D] px-4 py-3 text-white shadow-[4px_4px_0px_#E23636]">
-                <div className="flex items-center gap-2.5">
-                  <Sparkles className="h-5 w-5 text-[#E23636]" />
-                  <div>
-                    <h2 className="text-xl font-black uppercase tracking-tight">
-                      CHRONOLOGICAL TIMELINE ORDER
-                    </h2>
-                    <p className="font-mono text-xs text-neutral-300">
-                      Sorted by in-universe continuity chronology across all eras
-                    </p>
-                  </div>
-                </div>
-                <span className="border-2 border-white bg-[#E23636] px-3 py-1 font-mono text-xs font-bold uppercase text-white">
-                  {filteredItems.length} TITLES
-                </span>
-              </div>
-
-              <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-                {filteredItems.map((item) => (
-                  <TitleCard
-                    key={item.id}
-                    item={item}
-                    status={statuses[item.id] || 'unwatched'}
-                    inQueue={queueSet.has(item.id)}
-                    sortMode={sortMode}
-                    onStatusChange={handleStatusChange}
-                    onToggleQueue={handleToggleQueue}
-                    onSelect={setSelectedTitle}
-                    onPosterLoaded={handlePosterLoaded}
-                  />
-                ))}
-              </div>
-            </section>
           ) : (
             ERAS.map((era) => (
               <EraSection
@@ -391,7 +340,6 @@ function PublicArchive() {
                 items={filteredItems.filter((item) => item.era === era.id)}
                 statuses={statuses}
                 queueSet={queueSet}
-                sortMode={sortMode}
                 onStatusChange={handleStatusChange}
                 onToggleQueue={handleToggleQueue}
                 onSelectTitle={setSelectedTitle}

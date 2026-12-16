@@ -466,18 +466,6 @@ export default function AdminDashboard({ user, onSignOut }) {
               </label>
 
               <label className="sm:col-span-1">
-                <span className="font-mono text-[11px] font-bold uppercase">CHRONO #</span>
-                <input
-                  type="number"
-                  value={form.chronologicalOrder}
-                  onChange={(e) =>
-                    setForm({ ...form, chronologicalOrder: Number(e.target.value) })
-                  }
-                  className="mt-1 w-full border-2 border-[#0D0D0D] bg-[#FAF9F6] px-2.5 py-2 font-mono text-xs font-bold focus:bg-white focus:outline-none"
-                />
-              </label>
-
-              <label className="sm:col-span-1">
                 <span className="font-mono text-[11px] font-bold uppercase">RATING</span>
                 <input
                   type="text"
@@ -499,7 +487,7 @@ export default function AdminDashboard({ user, onSignOut }) {
                 />
               </label>
 
-              <label className="sm:col-span-3">
+              <label className="sm:col-span-4">
                 <span className="font-mono text-[11px] font-bold uppercase">POSTER URL</span>
                 <input
                   type="url"
