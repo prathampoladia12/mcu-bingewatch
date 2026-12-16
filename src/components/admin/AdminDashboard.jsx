@@ -88,6 +88,11 @@ export default function AdminDashboard({ user, onSignOut }) {
   }, [loadItems]);
 
   const handleSeedAll = async () => {
+    const confirmed = window.confirm(
+      'This will overwrite items 001–224 in Firestore with the local file defaults (items 225+ will not be affected). Continue?'
+    );
+    if (!confirmed) return;
+
     setSeeding(true);
     try {
       const count = await seedCatalogToFirestore();
@@ -286,6 +291,10 @@ export default function AdminDashboard({ user, onSignOut }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            <span className="border-2 border-[#0D0D0D] bg-[#FAF9F6] px-3 py-2 font-mono text-xs font-bold uppercase text-[#0D0D0D]">
+              Firestore Catalog: {loadingList ? '...' : `${items.length} entries`}
+            </span>
+
             <button
               type="button"
               onClick={loadItems}

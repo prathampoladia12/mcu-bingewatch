@@ -1,31 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Check, Dices } from 'lucide-react';
-
-const UPCOMING_RELEASES = [
-  { title: 'AVENGERS: DOOMSDAY', date: '2026-12-18T00:00:00Z', label: 'DEC 2026' },
-  { title: 'AVENGERS: SECRET WARS', date: '2027-05-07T00:00:00Z', label: 'MAY 2027' },
-  { title: 'MULTIVERSE PHASE 6 EVENT', date: '2028-05-05T00:00:00Z', label: 'MAY 2028' },
-];
-
-function getCountdownTarget() {
-  const now = Date.now();
-  const next = UPCOMING_RELEASES.find((r) => new Date(r.date).getTime() > now);
-  return next || UPCOMING_RELEASES[UPCOMING_RELEASES.length - 1];
-}
-
-function computeTimeLeft(targetIso) {
-  const diff = Math.max(0, new Date(targetIso).getTime() - Date.now());
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
-  const seconds = Math.floor((diff / 1000) % 60);
-  return {
-    d: String(days).padStart(2, '0'),
-    h: String(hours).padStart(2, '0'),
-    m: String(minutes).padStart(2, '0'),
-    s: String(seconds).padStart(2, '0'),
-  };
-}
 
 export default function Header({
   watchedCount,
@@ -43,16 +17,7 @@ export default function Header({
   onRandomPick,
   onShareUrl,
 }) {
-  const [target] = useState(getCountdownTarget);
-  const [timeLeft, setTimeLeft] = useState(() => computeTimeLeft(target.date));
   const [shareCopied, setShareCopied] = useState(false);
-
-  useEffect(() => {
-    const id = setInterval(() => {
-      setTimeLeft(computeTimeLeft(target.date));
-    }, 1000);
-    return () => clearInterval(id);
-  }, [target.date]);
 
   const handleShareClick = async () => {
     await onShareUrl();
@@ -62,33 +27,8 @@ export default function Header({
 
   return (
     <>
-      {/* 1. Top Countdown Ticker Bar */}
-      <div className="bg-[#0D0D0D] px-4 py-2 text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center font-mono text-[11px] font-bold uppercase tracking-wider">
-          <span className="text-neutral-300">
-            NEXT UP IN THE MULTIVERSE — <span className="text-white">{target.title}</span> ({target.label})
-          </span>
-          <div className="flex items-center gap-1">
-            {[
-              { val: timeLeft.d, unit: 'd' },
-              { val: timeLeft.h, unit: 'h' },
-              { val: timeLeft.m, unit: 'm' },
-              { val: timeLeft.s, unit: 's' },
-            ].map((seg) => (
-              <span
-                key={seg.unit}
-                className="inline-block border border-white/25 bg-[#E23636] px-1.5 py-0.5 font-mono text-[11px] font-extrabold text-white"
-              >
-                {seg.val}
-                {seg.unit}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* 2. Secondary Marquee / Stats Strip */}
-      <div className="border-y-2 border-[#0D0D0D] bg-[#E23636] px-4 py-1.5 text-white">
+      {/* 1. Crimson Stats & Randomizer Strip */}
+      <div className="border-b-2 border-[#0D0D0D] bg-[#E23636] px-4 py-1.5 text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold uppercase tracking-wider">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span>
@@ -109,7 +49,7 @@ export default function Header({
         </div>
       </div>
 
-      {/* 3. Main Sticky Navigation Bar */}
+      {/* 2. Main Sticky Navigation Bar */}
       <header className="sticky top-0 z-40 border-b-2 border-[#0D0D0D] bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           {/* Wordmark */}
