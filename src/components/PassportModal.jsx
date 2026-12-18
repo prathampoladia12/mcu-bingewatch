@@ -32,8 +32,8 @@ const ICON_MAP = {
   Crown,
 };
 
-function getAgentRank(watchedCount) {
-  if (watchedCount >= 224) return 'ABSOLUTE WATCHER';
+function getAgentRank(watchedCount, totalCount) {
+  if (totalCount > 0 && watchedCount >= totalCount) return 'ABSOLUTE WATCHER';
   if (watchedCount >= 150) return 'SORCERER SUPREME';
   if (watchedCount >= 75) return 'EARTH-616 AVENGER';
   if (watchedCount >= 25) return 'S.H.I.E.L.D. FIELD AGENT';
@@ -60,7 +60,7 @@ export default function PassportModal({
   if (!isOpen) return null;
 
   const unlockedCount = badges.filter((b) => b.unlocked).length;
-  const rank = getAgentRank(watchedCount);
+  const rank = getAgentRank(watchedCount, totalCount);
 
   return (
     <div

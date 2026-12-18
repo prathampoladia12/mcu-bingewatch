@@ -185,9 +185,9 @@ function PublicArchive() {
     () =>
       BADGE_DEFINITIONS.map((badge) => ({
         ...badge,
-        ...badge.evaluate(statuses),
+        ...badge.evaluate(statuses, catalog),
       })),
-    [statuses]
+    [statuses, catalog]
   );
 
   const unlockedBadgesCount = evaluatedBadges.filter((b) => b.unlocked).length;
